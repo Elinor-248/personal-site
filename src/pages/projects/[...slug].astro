@@ -1,0 +1,86 @@
+---
+import { withBase } from '../../utils/url';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { UI } from '../../data/site';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data, slug }) => !data.draft && !slug.endsWith('-en'));
+  const allProjects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project, enProject: allProjects.find((p) => p.slug === `${project.slug}-en`) },
+  }));
+}
+
+const { project, enProject } = Astro.props;
+const { Content } = await project.render();
+const EnContent = enProject ? (await enProject.render()).Content : null;
+
+function statusTag(status: string) {
+  if (status === '已上線') return { zh: UI.zh.statusLive, en: UI.en.statusLive, cls: 'tag-accent-2' };
+  if (status === '已封存') return { zh: UI.zh.statusArchived, en: UI.en.statusArchived, cls: 'tag-neutral' };
+  return { zh: UI.zh.statusProgress, en: UI.en.statusProgress, cls: 'tag-accent' };
+}
+const st = statusTag(project.data.status);
+---
+<BaseLayout title={`${project.data.title} · Elinor Huang`} description={project.data.summary} narrow current="projects">
+  <a href={withBase("/projects")} class="btn-ghost btn" style="padding:0;margin-bottom:var(--space-4);">
+    <span class="i18n-zh">{UI.zh.backProjects}</span><span class="i18n-en">{UI.en.backProjects}</span>
+  </a>
+
+  <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-2);">
+    <span class={`tag ${st.cls}`}><span class="i18n-zh">{st.zh}</span><span class="i18n-en">{st.en}</span></span>
+    {project.data.live && (
+      <a href={project.data.live} target="_blank" rel="noopener" class="btn-ghost btn" style="padding:0;">
+        <span class="i18n-zh">{UI.zh.viewProject}</span><span class="i18n-en">{UI.en.viewProject}</span>
+      </a>
+    )}
+  </div>
+
+  {project.data.image && <img src={withBase(project.data.image)} alt="" class="cover-image" />}
+  <h1 class="i18n-zh">{project.data.title}</h1>
+  <h1 class="i18n-en">{project.data.titleEn ?? project.data.title}</h1>
+
+  <div style="display:flex;flex-direction:column;gap:var(--space-4);margin-top:var(--space-4);">
+    {project.data.pain && (
+      <div>
+        <h4 style="margin:0 0 4px;color:var(--color-accent-700);">
+          <span class="i18n-zh">{UI.zh.painPoint}</span><span class="i18n-en">{UI.en.painPoint}</span>
+        </h4>
+        <p style="margin:0;">
+          <span class="i18n-zh">{project.data.pain}</span>
+          <span class="i18n-en">{project.data.painEn ?? project.data.pain}</span>
+        </p>
+      </div>
+    )}
+    {project.data.solve && (
+      <div>
+        <h4 style="margin:0 0 4px;color:var(--color-accent-700);">
+          <span class="i18n-zh">{UI.zh.howISolve}</span><span class="i18n-en">{UI.en.howISolve}</span>
+        </h4>
+        <p style="margin:0;">
+          <span class="i18n-zh">{project.data.solve}</span>
+          <span class="i18n-en">{project.data.solveEn ?? project.data.solve}</span>
+        </p>
+      </div>
+    )}
+    <div>
+      <h4 style="margin:0 0 4px;color:var(--color-accent-700);">
+        <span class="i18n-zh">{UI.zh.status}</span><span class="i18n-en">{UI.en.status}</span>
+      </h4>
+      <p style="margin:0;"><span class="i18n-zh">{st.zh}</span><span class="i18n-en">{st.en}</span></p>
+    </div>
+  </div>
+
+  {EnContent ? (
+    <>
+      <div class="prose i18n-zh" style="margin-top: var(--space-6);"><Content /></div>
+      <div class="prose i18n-en" style="margin-top: var(--space-6);"><EnContent /></div>
+    </>
+  ) : (
+    <div class="prose" style="margin-top: var(--space-6);">
+      <Content />
+    </div>
+  )}
+</BaseLayout>

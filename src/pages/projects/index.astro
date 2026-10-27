@@ -1,0 +1,39 @@
+---
+import { withBase } from '../../utils/url';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { UI } from '../../data/site';
+
+const projects = await getCollection('projects', ({ data, slug }) => !data.draft && !slug.endsWith('-en'));
+const sorted = projects.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+function statusTag(status: string) {
+  if (status === '已上線') return { zh: UI.zh.statusLive, en: UI.en.statusLive, cls: 'tag-accent-2' };
+  if (status === '已封存') return { zh: UI.zh.statusArchived, en: UI.en.statusArchived, cls: 'tag-neutral' };
+  return { zh: UI.zh.statusProgress, en: UI.en.statusProgress, cls: 'tag-accent' };
+}
+---
+<BaseLayout title="作品集 · Elinor Huang" current="projects">
+  <h1><span class="i18n-zh">{UI.zh.projectsPageTitle}</span><span class="i18n-en">{UI.en.projectsPageTitle}</span></h1>
+  <div class="card-grid" style="margin-top: var(--space-6);">
+    {sorted.map((project) => {
+      const st = statusTag(project.data.status);
+      return (
+        <a href={withBase(`/projects/${project.slug}`)} class="card elev-sm card-link">
+          {project.data.image && (
+            <div class="card-image"><img src={withBase(project.data.image)} alt="" /></div>
+          )}
+          <h3 class="card-title">
+            <span class="i18n-zh">{project.data.title}</span>
+            <span class="i18n-en">{project.data.titleEn ?? project.data.title}</span>
+          </h3>
+          <p class="card-body">
+            <span class="i18n-zh">{project.data.summary}</span>
+            <span class="i18n-en">{project.data.summaryEn ?? project.data.summary}</span>
+          </p>
+          <span class={`tag ${st.cls}`}><span class="i18n-zh">{st.zh}</span><span class="i18n-en">{st.en}</span></span>
+        </a>
+      );
+    })}
+  </div>
+</BaseLayout>

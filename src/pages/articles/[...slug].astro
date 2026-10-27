@@ -1,0 +1,40 @@
+---
+import { withBase } from '../../utils/url';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { UI } from '../../data/site';
+
+export async function getStaticPaths() {
+  const writing = await getCollection('writing', ({ data, slug }) => !data.draft && !slug.endsWith('-en'));
+  const allWriting = await getCollection('writing');
+  return writing.map((post) => ({
+    params: { slug: post.slug },
+    props: { post, enPost: allWriting.find((p) => p.slug === `${post.slug}-en`) },
+  }));
+}
+
+const { post, enPost } = Astro.props;
+const { Content } = await post.render();
+const EnContent = enPost ? (await enPost.render()).Content : null;
+---
+<BaseLayout title={`${post.data.title} · Elinor Huang`} description={post.data.description} narrow current="articles">
+  <a href={withBase("/articles")} class="btn-ghost btn" style="padding:0;margin-bottom:var(--space-4);">
+    <span class="i18n-zh">{UI.zh.backArticles}</span><span class="i18n-en">{UI.en.backArticles}</span>
+  </a>
+  <div class="card-meta" style="margin-bottom: var(--space-2);">
+    {post.data.pubDate.toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric' })}
+    {post.data.tags?.length > 0 && <> · {post.data.tags.join(' / ')}</>}
+  </div>
+  {post.data.image && <img src={withBase(post.data.image)} alt="" class="cover-image" />}
+  <h1 class="i18n-zh">{post.data.title}</h1>
+  <h1 class="i18n-en">{post.data.titleEn ?? post.data.title}</h1>
+  {!EnContent && <p class="muted i18n-en">{UI.en.noEnYet}</p>}
+  {EnContent ? (
+    <>
+      <div class="prose i18n-zh"><Content /></div>
+      <div class="prose i18n-en"><EnContent /></div>
+    </>
+  ) : (
+    <div class="prose"><Content /></div>
+  )}
+</BaseLayout>

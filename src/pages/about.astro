@@ -1,0 +1,54 @@
+---
+import { withBase } from '../utils/url';
+// About 頁草稿 v1 by Claude，2026-06-22
+// 依 notes/about-interview.md 的 11 題答案 + Elinor 要求的 tone（活潑/腦袋靈活/追求效率/目標導向）寫成
+// Elinor 直接編輯本檔，存檔即 reload
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactCard from '../components/ContactCard.astro';
+---
+<BaseLayout title="About｜Elinor">
+  <section class="hero">
+    <h1>About.</h1>
+    <p class="lead">
+      將策略思維轉化為 AI Workflow
+    </p>
+  </section>
+
+  <ContactCard />
+
+  <p>
+    Hi!我是 Elinor。研究方向是企業策略與競爭優勢，同時接專案管理的兼職。
+    我熱衷於把學過的方法論、手邊的數位工具與真實的業務痛點綁定，拼湊出能落地的最佳解。簡單來說，<strong>「釐清現況、找出最高效的解法」</strong>是我的行動目標。
+  </p>
+
+  <p>過去一年我的成長軌跡分三段：</p>
+
+  <ol>
+    <li>跟生成式 AI 對話、做單次任務</li>
+    <li>操作 AI 代理、組 agent team 跑專案</li>
+    <li><strong>設計獨有的工作流，把工具、知識、方法論串接起來，直擊問題核心</strong></li>
+  </ol>
+
+  <h2>具體做過什麼</h2>
+
+  <ul>
+    <li><strong>策略研究</strong>：組建 agent team 平行跑策略研究。</li>
+    <li><strong>桌面工具</strong>：自己寫 NoteLink——PDF 螢光筆連動白板卡片的筆記 app。</li>
+    <li><strong>接案落地</strong>：專案管理 dashboard，從零部署到 production。</li>
+    <li><strong>個人化 AI</strong>：本地 Whisper + Claude Code 自製雅思口說教練，累積錯誤模式。</li>
+  </ul>
+
+  <p class="muted">細節走 <a href={withBase("/projects")}>/projects</a>，過程的反思在 <a href={withBase("/articles")}>/articles</a>。</p>
+
+  <h2>歡迎聯繫並與我交流</h2>
+  <p>
+    <strong>需要 AI Builder 的決策者：</strong><br/>
+    如果貴團隊希望有熟悉 AI Workflow 設計的生力軍加入，請 <a href="mailto:jane112523@gmail.com">Email 我</a>。
+  </p>
+
+  <p>
+    <strong>同頻率的實作狂熱者：</strong><br/>
+    對我的 Side Project 有共鳴，或者想交流 AI 工作流的設計，<a href="mailto:jane112523@gmail.com">Email</a> 或 <a href="https://www.linkedin.com/in/elinor-huang-5051191b8/" target="_blank" rel="noopener">LinkedIn</a> 私訊都可以。
+  </p>
+
+</BaseLayout>

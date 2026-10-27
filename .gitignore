@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.env
+.DS_Store
+originals-backup/
+
+# 個人規劃與素材，不公開
+notes/
+blueprint.md
+personal-site-image.png

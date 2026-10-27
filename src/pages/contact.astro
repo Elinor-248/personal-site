@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PROFILE, UI } from '../data/site';
+---
+<BaseLayout title="聯絡 · Elinor Huang" narrow current="contact">
+  <div class="card elev-sm" style="padding:var(--space-8);background:var(--color-accent-2-100);max-width:640px;margin:calc(var(--space-8) * 1.2) auto 0;">
+    <h1 style="font-size:30px;margin:0 0 var(--space-2);">
+      <span class="i18n-zh">{UI.zh.contactTitle}</span><span class="i18n-en">{UI.en.contactTitle}</span>
+    </h1>
+    <p style="font-size:16px;line-height:1.7;margin:0 0 var(--space-4);color:color-mix(in srgb, var(--color-text) 78%, transparent);">
+      <span class="i18n-zh">{UI.zh.contactSub}</span><span class="i18n-en">{UI.en.contactSub}</span>
+    </p>
+    <div style="display:flex;gap:var(--space-3);flex-wrap:wrap;">
+      <a class="btn btn-primary" href={`mailto:${PROFILE.email}`}>
+        <span class="i18n-zh">{UI.zh.emailLabel}</span><span class="i18n-en">{UI.en.emailLabel}</span>
+      </a>
+      <a class="btn btn-secondary" href={PROFILE.linkedin} target="_blank" rel="noopener">
+        <span class="i18n-zh">{UI.zh.linkedinLabel}</span><span class="i18n-en">{UI.en.linkedinLabel}</span>
+      </a>
+    </div>
+  </div>
+</BaseLayout>

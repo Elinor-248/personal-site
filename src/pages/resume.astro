@@ -1,0 +1,91 @@
+---
+import { withBase } from '../utils/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { RESUME, UI, PROFILE } from '../data/site';
+---
+<BaseLayout title="履歷 · Elinor Huang" current="resume">
+  <div class="resume-grid">
+    <aside class="resume-aside">
+      <span class="card-kicker" style="color:var(--color-accent-700);">
+        <span class="i18n-zh">{UI.zh.resumeTitle}</span><span class="i18n-en">{UI.en.resumeTitle}</span>
+      </span>
+      <h1>{RESUME.name}</h1>
+      <p class="sub"><span class="i18n-zh">{RESUME.subtitle.zh}</span><span class="i18n-en">{RESUME.subtitle.en}</span></p>
+
+      <div style="display:flex;gap:var(--space-3);margin-top:var(--space-4);">
+        <a class="btn btn-primary btn-block" href={`mailto:${RESUME.contact.email}`}>
+          <span class="i18n-zh">{UI.zh.emailLabel}</span><span class="i18n-en">{UI.en.emailLabel}</span>
+        </a>
+      </div>
+      <a class="btn btn-secondary btn-block" href={withBase("/resume.pdf")} target="_blank" rel="noopener" style="margin-top:var(--space-2);">
+        <span class="i18n-zh">{UI.zh.downloadResume}</span><span class="i18n-en">{UI.en.downloadResume}</span>
+      </a>
+
+      <p class="r-sub-h"><span class="i18n-zh">{UI.zh.contactLabel}</span><span class="i18n-en">{UI.en.contactLabel}</span></p>
+      <p style="margin:0;font-size:13px;line-height:1.9;">
+        {RESUME.contact.email}<br />
+        <a href={PROFILE.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      </p>
+
+      <p class="r-sub-h"><span class="i18n-zh">{UI.zh.skillsLabel}</span><span class="i18n-en">{UI.en.skillsLabel}</span></p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        {RESUME.skills.map((s) => <span class="tag tag-accent">{s}</span>)}
+      </div>
+
+      <p class="r-sub-h"><span class="i18n-zh">{UI.zh.languagesLabel}</span><span class="i18n-en">{UI.en.languagesLabel}</span></p>
+      <p style="margin:0;font-size:13px;">
+        <span class="i18n-zh">{RESUME.languages.zh}</span><span class="i18n-en">{RESUME.languages.en}</span>
+      </p>
+
+      <p class="r-sub-h"><span class="i18n-zh">{UI.zh.interestsLabel}</span><span class="i18n-en">{UI.en.interestsLabel}</span></p>
+      <p style="margin:0;font-size:13px;">
+        <span class="i18n-zh">{RESUME.interests.zh}</span><span class="i18n-en">{RESUME.interests.en}</span>
+      </p>
+    </aside>
+
+    <section>
+      <h2 class="r-h"><span class="i18n-zh">{UI.zh.education}</span><span class="i18n-en">{UI.en.education}</span></h2>
+      <div>
+        {RESUME.education.map((ed) => (
+          <div class="r-entry">
+            <div class="r-entry-head">
+              <p><span class="i18n-zh">{ed.school.zh}</span><span class="i18n-en">{ed.school.en}</span></p>
+              <span class="r-entry-date">{ed.date}{ed.note ? ` · ${ed.note}` : ''}</span>
+            </div>
+            <p class="r-entry-sub"><span class="i18n-zh">{ed.degree.zh}</span><span class="i18n-en">{ed.degree.en}</span></p>
+          </div>
+        ))}
+      </div>
+
+      <h2 class="r-h" style="margin-top:var(--space-8);"><span class="i18n-zh">{UI.zh.experience}</span><span class="i18n-en">{UI.en.experience}</span></h2>
+      <div>
+        {RESUME.experience.map((exp) => (
+          <div class="r-entry">
+            <div class="r-entry-head">
+              <p><span class="i18n-zh">{exp.role.zh}</span><span class="i18n-en">{exp.role.en}</span></p>
+              <span class="r-entry-date">{exp.date}</span>
+            </div>
+            <p class="r-entry-sub">{exp.org} · {exp.location}</p>
+            <ul class="i18n-zh">{exp.bullets.zh.map((b) => <li>{b}</li>)}</ul>
+            <ul class="i18n-en">{exp.bullets.en.map((b) => <li>{b}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+
+      <h2 class="r-h" style="margin-top:var(--space-8);"><span class="i18n-zh">{UI.zh.leadership}</span><span class="i18n-en">{UI.en.leadership}</span></h2>
+      <div>
+        {RESUME.leadership.map((ld) => (
+          <div class="r-entry">
+            <div class="r-entry-head">
+              <p><span class="i18n-zh">{ld.title.zh}</span><span class="i18n-en">{ld.title.en}</span></p>
+              <span class="r-entry-date">{ld.date}</span>
+            </div>
+            <p class="r-entry-sub"><span class="i18n-zh">{ld.role.zh}</span><span class="i18n-en">{ld.role.en}</span></p>
+            <ul class="i18n-zh">{ld.bullets.zh.map((b) => <li>{b}</li>)}</ul>
+            <ul class="i18n-en">{ld.bullets.en.map((b) => <li>{b}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

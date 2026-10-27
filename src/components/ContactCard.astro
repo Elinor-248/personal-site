@@ -1,0 +1,86 @@
+---
+interface Props {
+  linkedin?: string;
+  email?: string;
+  name?: string;
+  tagline?: string;
+}
+
+const {
+  linkedin = 'https://www.linkedin.com/in/elinor-huang-5051191b8/',
+  email = 'jane112523@gmail.com',
+  name = 'Elinor Huang',
+  tagline = '策略管理碩士生 · 接案 · 自己寫工具的人',
+} = Astro.props;
+---
+<aside class="signoff">
+  <div class="signoff__rows">
+    <div class="signoff__row">
+      <span class="signoff__label">Contact</span>
+      <span class="signoff__value">
+        <a href={`mailto:${email}`}>{email}</a>
+      </span>
+    </div>
+    <div class="signoff__row">
+      <span class="signoff__label">Elsewhere</span>
+      <span class="signoff__value">
+        <a href={linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </span>
+    </div>
+    <div class="signoff__row">
+      <span class="signoff__label">Currently</span>
+      <span class="signoff__value">{tagline}</span>
+    </div>
+  </div>
+  <p class="signoff__name">— {name}</p>
+</aside>
+
+<style>
+.signoff {
+  margin: 3rem 0 0;
+  padding: 1.75rem 0 1.5rem;
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+}
+
+.signoff__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.signoff__row {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 1.25rem;
+  align-items: baseline;
+}
+
+.signoff__label {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.signoff__value {
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.signoff__name {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  margin: 1.25rem 0 0;
+}
+
+@media (max-width: 520px) {
+  .signoff__row { grid-template-columns: 1fr; gap: 0.15rem; }
+}
+</style>

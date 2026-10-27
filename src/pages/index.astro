@@ -1,0 +1,99 @@
+---
+import { withBase } from '../utils/url';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { PROFILE, UI } from '../data/site';
+
+const writing = await getCollection('writing', ({ data, slug }) => !data.draft && !slug.endsWith('-en'));
+const latestWriting = writing.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
+
+const projects = await getCollection('projects', ({ data, slug }) => !data.draft && !slug.endsWith('-en'));
+const featuredProjects = projects.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
+
+function statusTag(status: string) {
+  if (status === '已上線') return { zh: UI.zh.statusLive, en: UI.en.statusLive, cls: 'tag-accent-2' };
+  if (status === '已封存') return { zh: UI.zh.statusArchived, en: UI.en.statusArchived, cls: 'tag-neutral' };
+  return { zh: UI.zh.statusProgress, en: UI.en.statusProgress, cls: 'tag-accent' };
+}
+---
+<BaseLayout title="Elinor Huang" current="home">
+  <section class="hero">
+    <div class="card elev-sm hero-copy">
+      <span class="card-kicker i18n-zh">{UI.zh.aboutKicker}</span><span class="card-kicker i18n-en">{UI.en.aboutKicker}</span>
+      <h1><span class="i18n-zh">{PROFILE.name.zh}</span><span class="i18n-en">{PROFILE.name.en}</span></h1>
+      <p class="role"><span class="i18n-zh">{PROFILE.role.zh}</span><span class="i18n-en">{PROFILE.role.en}</span></p>
+      <p class="about"><span class="i18n-zh">{PROFILE.about.zh}</span><span class="i18n-en">{PROFILE.about.en}</span></p>
+      <div class="hero-actions">
+        <a class="btn btn-secondary" href={`mailto:${PROFILE.email}`}>
+          <span class="i18n-zh">{UI.zh.emailLabel}</span><span class="i18n-en">{UI.en.emailLabel}</span>
+        </a>
+        <a class="btn btn-secondary" href={PROFILE.linkedin} target="_blank" rel="noopener">
+          <span class="i18n-zh">{UI.zh.linkedinLabel}</span><span class="i18n-en">{UI.en.linkedinLabel}</span>
+        </a>
+        <a class="btn btn-primary" href={withBase("/resume")}>
+          <span class="i18n-zh">{UI.zh.resumeLabel}</span><span class="i18n-en">{UI.en.resumeLabel}</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src={withBase("/images/profile-illustration.png")} alt="Elinor" width="600" height="800" />
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2><span class="i18n-zh">{UI.zh.recentArticles}</span><span class="i18n-en">{UI.en.recentArticles}</span></h2>
+      <a href={withBase("/articles")} class="btn-ghost btn"><span class="i18n-zh">{UI.zh.readMore}</span><span class="i18n-en">{UI.en.readMore}</span></a>
+    </div>
+    {latestWriting.length === 0 ? (
+      <p class="muted">尚無文章。</p>
+    ) : (
+      <div class="card-grid">
+        {latestWriting.map((post) => (
+          <a href={withBase(`/articles/${post.slug}`)} class="card elev-sm card-link">
+            {post.data.image && (
+              <div class="card-image"><img src={withBase(post.data.image)} alt="" /></div>
+            )}
+            <h3 class="card-title">
+              <span class="i18n-zh">{post.data.title}</span>
+              <span class="i18n-en">{post.data.titleEn ?? post.data.title}</span>
+            </h3>
+            <p class="card-body">
+              <span class="i18n-zh">{post.data.description}</span>
+              <span class="i18n-en">{post.data.descriptionEn ?? post.data.description}</span>
+            </p>
+            <div class="card-meta">{post.data.pubDate.toLocaleDateString('zh-TW', { year: 'numeric', month: 'long' })}</div>
+          </a>
+        ))}
+      </div>
+    )}
+  </section>
+
+  <section style="margin-top: var(--space-8);">
+    <div class="section-head">
+      <h2><span class="i18n-zh">{UI.zh.myProjects}</span><span class="i18n-en">{UI.en.myProjects}</span></h2>
+      <a href={withBase("/projects")} class="btn-ghost btn"><span class="i18n-zh">{UI.zh.readMore}</span><span class="i18n-en">{UI.en.readMore}</span></a>
+    </div>
+    <div class="card-grid">
+      {featuredProjects.map((project) => {
+        const st = statusTag(project.data.status);
+        return (
+          <a href={withBase(`/projects/${project.slug}`)} class="card elev-sm card-link">
+            {project.data.image && (
+              <div class="card-image"><img src={withBase(project.data.image)} alt="" /></div>
+            )}
+            <h3 class="card-title">
+              <span class="i18n-zh">{project.data.title}</span>
+              <span class="i18n-en">{project.data.titleEn ?? project.data.title}</span>
+            </h3>
+            <p class="card-body">
+              <span class="i18n-zh">{project.data.summary}</span>
+              <span class="i18n-en">{project.data.summaryEn ?? project.data.summary}</span>
+            </p>
+            <span class={`tag ${st.cls}`}><span class="i18n-zh">{st.zh}</span><span class="i18n-en">{st.en}</span></span>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>

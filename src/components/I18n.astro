@@ -1,0 +1,9 @@
+---
+interface Props {
+  zh: string;
+  en: string;
+  as?: string;
+}
+const { zh, en, as: Tag = 'span' } = Astro.props;
+---
+<Tag class="i18n-zh">{zh}</Tag><Tag class="i18n-en">{en}</Tag>

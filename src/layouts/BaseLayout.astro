@@ -1,0 +1,82 @@
+---
+import { withBase } from '../utils/url';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  narrow?: boolean;
+  current?: 'home' | 'articles' | 'projects' | 'resume' | 'contact';
+}
+
+const {
+  title,
+  description = 'Elinor 黃翌宸——科技管理碩士生、AI Builder。',
+  narrow = false,
+  current = 'home',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="zh-Hant" data-lang="zh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script is:inline>
+      // 在 CSS/內容渲染前套用語言設定，避免切換閃爍。
+      document.documentElement.dataset.lang = localStorage.getItem('site-lang') || 'zh';
+    </script>
+  </head>
+  <body>
+    <nav class="nav">
+      <a href={withBase("/")} class="nav-brand">
+        <span class="i18n-zh">黃翌宸 Elinor</span><span class="i18n-en">Elinor Huang</span>
+      </a>
+      <div class="nav-links">
+        <a href={withBase("/")} aria-current={current === 'home' ? 'page' : undefined}>
+          <span class="i18n-zh">首頁</span><span class="i18n-en">Home</span>
+        </a>
+        <a href={withBase("/articles")} aria-current={current === 'articles' ? 'page' : undefined}>
+          <span class="i18n-zh">文章</span><span class="i18n-en">Articles</span>
+        </a>
+        <a href={withBase("/projects")} aria-current={current === 'projects' ? 'page' : undefined}>
+          <span class="i18n-zh">作品集</span><span class="i18n-en">Projects</span>
+        </a>
+        <a href={withBase("/resume")} aria-current={current === 'resume' ? 'page' : undefined}>
+          <span class="i18n-zh">我的履歷</span><span class="i18n-en">My Resume</span>
+        </a>
+        <a href={withBase("/contact")} aria-current={current === 'contact' ? 'page' : undefined}>
+          <span class="i18n-zh">聯絡</span><span class="i18n-en">Contact</span>
+        </a>
+        <button type="button" id="lang-toggle" class="btn btn-icon btn-secondary" title="Switch language / 切換語言" aria-label="Switch language">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <main class={`container ${narrow ? 'container--narrow' : ''}`}>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      © 2026 Elinor Huang ·
+      <a href="mailto:jane112523@gmail.com">jane112523@gmail.com</a>
+    </footer>
+
+    <script is:inline>
+      document.getElementById('lang-toggle')?.addEventListener('click', () => {
+        const next = document.documentElement.dataset.lang === 'en' ? 'zh' : 'en';
+        document.documentElement.dataset.lang = next;
+        localStorage.setItem('site-lang', next);
+      });
+    </script>
+  </body>
+</html>
