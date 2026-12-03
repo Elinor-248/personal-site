@@ -17,9 +17,12 @@ import { RESUME, UI, PROFILE } from '../data/site';
           <span class="i18n-zh">{UI.zh.emailLabel}</span><span class="i18n-en">{UI.en.emailLabel}</span>
         </a>
       </div>
-      <a class="btn btn-secondary btn-block" href={withBase("/resume.pdf")} target="_blank" rel="noopener" style="margin-top:var(--space-2);">
-        <span class="i18n-zh">{UI.zh.downloadResume}</span><span class="i18n-en">{UI.en.downloadResume}</span>
-      </a>
+      <div class="i18n-zh" style="margin-top:var(--space-2);">
+        <a class="btn btn-secondary btn-block" href={withBase("/resume-zh.pdf")} target="_blank" rel="noopener">{UI.zh.downloadResume}</a>
+      </div>
+      <div class="i18n-en" style="margin-top:var(--space-2);">
+        <a class="btn btn-secondary btn-block" href={withBase("/resume-en.pdf")} target="_blank" rel="noopener">{UI.en.downloadResume}</a>
+      </div>
 
       <p class="r-sub-h"><span class="i18n-zh">{UI.zh.contactLabel}</span><span class="i18n-en">{UI.en.contactLabel}</span></p>
       <p style="margin:0;font-size:13px;line-height:1.9;">
@@ -65,7 +68,7 @@ import { RESUME, UI, PROFILE } from '../data/site';
               <p><span class="i18n-zh">{exp.role.zh}</span><span class="i18n-en">{exp.role.en}</span></p>
               <span class="r-entry-date">{exp.date}</span>
             </div>
-            <p class="r-entry-sub">{exp.org} · {exp.location}</p>
+            <p class="r-entry-sub"><span class="i18n-zh">{exp.org.zh}</span><span class="i18n-en">{exp.org.en}</span> · {exp.location}</p>
             <ul class="i18n-zh">{exp.bullets.zh.map((b) => <li>{b}</li>)}</ul>
             <ul class="i18n-en">{exp.bullets.en.map((b) => <li>{b}</li>)}</ul>
           </div>
@@ -80,7 +83,7 @@ import { RESUME, UI, PROFILE } from '../data/site';
               <p><span class="i18n-zh">{ld.title.zh}</span><span class="i18n-en">{ld.title.en}</span></p>
               <span class="r-entry-date">{ld.date}</span>
             </div>
-            <p class="r-entry-sub"><span class="i18n-zh">{ld.role.zh}</span><span class="i18n-en">{ld.role.en}</span></p>
+            {ld.role.en && <p class="r-entry-sub"><span class="i18n-zh">{ld.role.zh}</span><span class="i18n-en">{ld.role.en}</span></p>}
             <ul class="i18n-zh">{ld.bullets.zh.map((b) => <li>{b}</li>)}</ul>
             <ul class="i18n-en">{ld.bullets.en.map((b) => <li>{b}</li>)}</ul>
           </div>

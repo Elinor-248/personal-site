@@ -113,31 +113,41 @@ export const RESUME = {
     {
       school: { zh: '國立政治大學', en: 'National Chengchi University' } as Bilingual,
       location: 'Taipei, Taiwan',
-      degree: { zh: '科技管理與智慧財產研究所 碩士（TIIPM）', en: 'M.S., Graduate Institute of Technology, Innovation and Intellectual Property Management (TIIPM)' } as Bilingual,
+      degree: { zh: '科技管理與智慧財產研究所 碩士（TIIPM）｜科技管理組', en: 'M.S., Graduate Institute of Technology, Innovation and Intellectual Property Management (TIIPM), Technology Management Track' } as Bilingual,
       date: 'Sep 2025 – Jun 2027',
-      note: 'GPA 4.3/4.3',
+      note: 'GPA 4.26/4.3',
     },
     {
       school: { zh: '國立清華大學', en: 'National Tsing Hua University' } as Bilingual,
       location: 'Hsinchu, Taiwan',
-      degree: { zh: '科技管理與法律學士（跨院學程 IPMT）', en: "Bachelor's degree, Interdisciplinary Program of Management and Technology (IPMT), specializing in Technology Management and Law" } as Bilingual,
+      degree: { zh: '科技管理學院學士班（IPMT）｜第一專長 管理｜第二專長 法律', en: "Bachelor's degree, Interdisciplinary Program of Management and Technology (IPMT), specializing in Management and Law" } as Bilingual,
       date: 'Sep 2019 – Jun 2023',
       note: '',
     },
   ],
   experience: [
     {
-      org: 'LITE-ON Technology Corporation',
+      org: { zh: '國立政治大學 科技管理與智慧財產研究所', en: 'National Chengchi University, TIIPM' } as Bilingual,
+      location: 'Taipei, Taiwan',
+      role: { zh: '研究助理', en: 'Research Assistant' } as Bilingual,
+      date: 'Sep 2026 – Present',
+      bullets: {
+        zh: ['個案教學：規劃教學內容與進行方式，並教授一個半小時的互動式課程', '教學工具：維護並持續改善課程使用的教學 AI agent，並測試教學平台的教師後台功能，彙整使用回饋供平台優化'],
+        en: ['Designed and led a 90-minute interactive case-based class', 'Maintain an AI teaching agent, test the instructor dashboard of a learning platform, and provide feedback on usability'],
+      } as { zh: string[]; en: string[] },
+    },
+    {
+      org: { zh: '光寶科技 LITE-ON Technology', en: 'LITE-ON Technology Corporation' } as Bilingual,
       location: 'Taipei, Taiwan',
       role: { zh: '新創事業開發實習生', en: 'Startup Scouting & Development Intern' } as Bilingual,
       date: 'Jul 2025 – Jul 2026',
       bullets: {
         zh: ['協助 LITEON+ 新創計畫的新創搜尋、評估與商務接洽', '重新梳理對外簡報敘事，強化部門價值主張與計畫可信度', '分析 25+ 家新創的公開資訊與募資簡報，產出技術定位與差異化摘要供合作評估'],
-        en: ['Supported startup sourcing, evaluation, and outreach for the LITEON+ Startup Program', "Restructured the external communication deck, strengthening the program's value proposition and credibility", 'Produced one-page briefs on 25+ startups from public info and pitch decks for partnership evaluation'],
+        en: ['Supported startup sourcing, evaluation, and outreach for the LITEON+ Startup Program', "Redesigned the program's presentation deck to better communicate its value to external partners", 'Created one-page briefs on 25+ startups using public information and pitch decks to assess potential partnerships'],
       } as { zh: string[]; en: string[] },
     },
     {
-      org: 'Taiwan Forum 8 Software Technology Co., Ltd.',
+      org: { zh: '台灣 FORUM8 軟體科技', en: 'Taiwan Forum 8 Software Technology Co., Ltd.' } as Bilingual,
       location: 'Taipei, Taiwan',
       role: { zh: '國內業務人員', en: 'Sales Representative' } as Bilingual,
       date: 'Aug 2023 – Dec 2023',
@@ -147,24 +157,42 @@ export const RESUME = {
       } as { zh: string[]; en: string[] },
     },
     {
-      org: 'Encoredays Inc.',
+      org: { zh: '安可日子股份有限公司', en: 'Encoredays Inc.' } as Bilingual,
       location: 'Taipei, Taiwan',
       role: { zh: '創作者運營實習生', en: 'Creator Operations Intern' } as Bilingual,
       date: 'Jul 2022 – Jan 2023',
       bullets: {
         zh: ['拓展「Encore 創作者招募計畫」，透過陌生開發引進 5 名 KOC，並維運客戶關係', '規劃 LINE@ 官方帳號內容策略，半年內好友數成長約 180 人，月均開封率達 40%+', '主導「創作者專訪」企劃，產出 4 篇專訪，其中 3 篇獲聯合報轉載'],
-        en: ['Grew the Encore creator recruitment program, onboarding 5 KOCs via outbound outreach and managing client relationships', 'Planned LINE@ content strategy, growing followers by ~180 in 6 months with a 40%+ average open rate', 'Led a creator-interview series end-to-end, producing 4 features — 3 reprinted by United Daily News'],
+        en: ['Recruited and onboarded 5 KOCs through direct outreach and managed ongoing client relationships', 'Added approximately 180 LINE@ followers in six months while maintaining an average open rate of over 40%', 'Managed a creator interview series from planning to publication, producing four articles, three of which were republished by United Daily News'],
       } as { zh: string[]; en: string[] },
     },
   ],
   leadership: [
     {
-      title: { zh: '阿里山精品咖啡推廣計劃（課程專案）', en: 'Alishan Specialty Coffee Promotion Project (Course Project)' } as Bilingual,
-      role: { zh: '團隊負責人 / 專案經理', en: 'Team Leader & Project Manager' } as Bilingual,
+      title: { zh: '新加坡創新創業海外研習計畫', en: 'Singapore Innovation & Entrepreneurship Program' } as Bilingual,
+      role: { zh: '', en: '' } as Bilingual,
+      date: '2026',
+      bullets: {
+        zh: ['參與 15 天國際創業培訓，與團隊共同完成創業提案，榮獲 Pitch Day 第一名', '修習 SMU 創業課程，涵蓋商業模式、智慧財產權、競爭壁壘及募資策略，建立創業者與投資人雙視角的商業評估能力', '透過新創交流、企業參訪及 LaunchPad@one-north 社群活動，深入認識新加坡創業生態與市場拓展策略'],
+        en: ['Won 1st place at Pitch Day in a 15-day international program', 'Completed SMU courses on business models, intellectual property, competitive strategy, and fundraising from both founder and investor perspectives', "Explored Singapore's startup ecosystem through company visits and networking events at LaunchPad@one-north"],
+      } as { zh: string[]; en: string[] },
+    },
+    {
+      title: { zh: '2026 政大創意點子黑客松', en: '2026 NCCU Creative Ideas Hackathon' } as Bilingual,
+      role: { zh: '團隊隊長', en: 'Team Captain' } as Bilingual,
+      date: '2026',
+      bullets: {
+        zh: ['負責問題定義與提案整合，針對場館人潮壅塞與疏散問題，提出科技解決方案'],
+        en: ['Collaborated with the team to develop a solution for crowd congestion at event venues'],
+      } as { zh: string[]; en: string[] },
+    },
+    {
+      title: { zh: '阿里山精品咖啡推廣計劃（課程專案）', en: 'Alishan Coffee Promotion Project' } as Bilingual,
+      role: { zh: '團隊負責人 / 專案經理', en: 'Team Leader & PM · Course Project' } as Bilingual,
       date: 'Sep 2025 – Dec 2025',
       bullets: {
         zh: ['帶領 5 人團隊透過深度訪談了解消費者需求，設計提升阿里山咖啡國內能見度的體驗館提案', '透過訪談、人物誌與使用者旅程，找出關鍵消費者認知落差並轉化為提案核心價值主張'],
-        en: ["Led a 5-person team to research consumer needs and design a concept for an experience pavilion to raise Alishan coffee's domestic visibility", "Built personas and user journeys to uncover a key perception gap that became the proposal's core value proposition"],
+        en: ['Led a team of five to develop a concept for an immersive Alishan coffee pavilion', 'Conducted user interviews and created personas and customer journey maps to identify gaps in consumer perceptions'],
       } as { zh: string[]; en: string[] },
     },
     {
@@ -176,8 +204,17 @@ export const RESUME = {
         en: ['Led a 45-member team to plan and run 2 events (online & in-person), attracting 120+ and 50+ participants respectively'],
       } as { zh: string[]; en: string[] },
     },
+    {
+      title: { zh: '商業思維學院 x CakeResume 產品經理學習營', en: 'Business Thinking Academy x CakeResume PM Bootcamp' } as Bilingual,
+      role: { zh: '', en: '' } as Bilingual,
+      date: '2024',
+      bullets: {
+        zh: ['針對用戶主頁更新率低，訪談用戶、建立輪廓，以設計思考歸納推拉力並提出解方'],
+        en: ['Conducted user interviews and developed personas to understand why users rarely updated their profiles'],
+      } as { zh: string[]; en: string[] },
+    },
   ],
-  skills: ['Vibe Coding', 'Market Research', 'Competitive Analysis', 'Storylining', 'User Interview', 'Event Planning'],
-  languages: { zh: '中文（母語）、英文（流利）', en: 'Mandarin (Native), English (Fluent)' } as Bilingual,
+  skills: ['User Interview / User Persona', 'Customer Journey Map', 'Wireframe', 'Market Research', 'Project Management', 'Event Planning', 'Figma', 'Canva', 'Notion', 'Claude / Claude Code', 'ChatGPT', 'Gemini', 'Vibe Coding'],
+  languages: { zh: '中文（母語）、英文（流利）｜IELTS 7.0、TOEIC 960', en: 'Mandarin (Native), English (Fluent) | IELTS 7.0, TOEIC 960' } as Bilingual,
   interests: { zh: '科技趨勢、音樂、烹飪、咖啡廳巡禮', en: 'Tech Trends, Music, Cooking, Café hopping' } as Bilingual,
 };
